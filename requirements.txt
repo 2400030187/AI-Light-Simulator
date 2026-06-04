@@ -1,0 +1,109 @@
+AI-POWERED INTERACTIVE LIGHT REFLECTION AND SHADOW SIMULATOR
+
+=========================================
+PROJECT REQUIREMENTS
+====================
+
+1. Interactive simulation of light reflection.
+2. Visualization of incident and reflected rays.
+3. Display of angle of incidence and angle of reflection.
+4. Support for Plane Mirror, Concave Mirror, and Convex Mirror.
+5. Shadow formation based on light source and object positions.
+6. Real-time updates when user changes controls.
+7. AI-generated explanation of reflection and shadow behavior.
+8. AI prediction of light behavior.
+9. Day/Night mode for better visualization.
+10. User-friendly interface for students.
+
+=========================================
+FEATURES / MODULES
+==================
+
+Module 1: Frontend UI
+
+* Control Panel
+* Simulation Area
+* Responsive Design
+
+Module 2: Reflection Simulation
+
+* Incident Ray
+* Reflected Ray
+* Angle Adjustment
+
+Module 3: Mirror Module
+
+* Plane Mirror
+* Concave Mirror
+* Convex Mirror
+
+Module 4: Shadow Formation
+
+* Dynamic Shadow Length
+* Dynamic Shadow Direction
+* Shadow Intensity Changes
+
+Module 5: AI Explanation Module
+
+* Reflection Analysis
+* Shadow Analysis
+* Learning Summary
+
+Module 6: AI Prediction Module
+
+* Predict Reflection Behavior
+* Predict Mirror Effects
+
+Module 7: Theme Module
+
+* Day Mode
+* Night Mode
+
+=========================================
+TEAM TASK DIVISION
+==================
+
+Member 1:
+
+* Frontend Design
+* HTML Structure
+* CSS Styling
+
+Member 2:
+
+* Reflection Simulation
+* Mirror Module
+
+Member 3:
+
+* Shadow Formation Module
+* Testing
+
+Member 4:
+
+* AI Explanation Module
+* Documentation
+* Presentation Preparation
+
+=========================================
+TOOLS & TECHNOLOGIES
+====================
+
+* HTML5
+* CSS3
+* JavaScript
+* Visual Studio Code
+* GitHub
+* Live Server Extension
+
+=========================================
+EXPECTED OUTCOME
+================
+
+The system should allow students to interactively understand:
+
+* Law of Reflection
+* Mirror Behavior
+* Shadow Formation
+* Effects of Light Position
+  through visualization and AI-based explanations.
