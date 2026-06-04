@@ -3,155 +3,125 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-Powered Interactive Light Reflection & Shadow Simulator</title>
+    <title>AI LIGHT REFLECTION & SHADOW SIMULATOR</title>
+
+    <!-- ✅ NEW MODERN FONT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <header>
-      <h1>💡 AI-Powered Interactive Light Reflection & Shadow Simulator</h1>
-
-      <p>
-        Explore how light reflects from different mirrors and how shadows are
-        formed by changing angles, light source positions, and object positions.
-      </p>
+      <h1>💡 AI LIGHT REFLECTION & SHADOW SIMULATOR</h1>
     </header>
 
     <div class="main-container">
       <!-- CONTROL PANEL -->
-
       <div class="controls">
-        <h2>🎛 Control Panel</h2>
+        <h2>CONTROL PANEL</h2>
 
-        <!-- Angle Slider -->
-
-        <label>
-          Angle of Incidence:
-          <span id="angleValue">45</span>°
-        </label>
-
+        <label>Angle</label>
         <input type="range" id="angleSlider" min="0" max="90" value="45" />
+        <input type="number" id="angleInput" value="45" />
 
-        <!-- Light Position -->
+        <br /><br />
 
-        <label>
-          Light Source Position:
-          <span id="lightValue">250</span>
-        </label>
-
+        <label>Light Position</label>
         <input type="range" id="lightSlider" min="50" max="550" value="250" />
+        <input type="number" id="lightInput" value="250" />
 
-        <!-- Object Position -->
+        <br /><br />
 
-        <label>
-          Object Position:
-          <span id="objectValue">300</span>
-        </label>
-
+        <label>Object Position</label>
         <input type="range" id="objectSlider" min="50" max="550" value="300" />
+        <input type="number" id="objectInput" value="300" />
 
-        <!-- Mirror Type -->
+        <br /><br />
 
-        <label> Mirror Type </label>
-
+        <label>Mirror Type</label>
         <select id="mirrorType">
-          <option value="Plane Mirror">Plane Mirror</option>
-
-          <option value="Concave Mirror">Concave Mirror</option>
-
-          <option value="Convex Mirror">Convex Mirror</option>
+          <option value="plane">Plane Mirror</option>
+          <option value="concave">Concave Mirror</option>
+          <option value="convex">Convex Mirror</option>
         </select>
 
-        <!-- Buttons -->
+        <br /><br />
 
-        <button onclick="explainPhysics()">🤖 AI Explain</button>
-
-        <button onclick="predictOutcome()">🔮 AI Prediction</button>
-
-        <button onclick="resetSimulation()">🔄 Reset Simulation</button>
-
-        <button onclick="changeTheme()">🌙 Day / Night Mode</button>
+        <button onclick="explainPhysics()">🤖 AI EXPLAIN</button>
+        <button onclick="predictOutcome()">🔮 AI PREDICTION</button>
+        <button onclick="resetSimulation()">🔄 RESET</button>
+        <button onclick="changeTheme()">🌙 THEME</button>
       </div>
 
-      <!-- SIMULATION AREA -->
+      <!-- RAY TABLE -->
+      <div class="legend-table">
+        <h3>RAY IDENTIFICATION TABLE</h3>
 
+        <table>
+          <tr>
+            <th>Ray</th>
+            <th>Color</th>
+            <th>Description</th>
+          </tr>
+
+          <tr>
+            <td>Incident Ray</td>
+            <td><span class="box red"></span></td>
+            <td>Incoming light</td>
+          </tr>
+
+          <tr>
+            <td>Reflected Ray</td>
+            <td><span class="box blue"></span></td>
+            <td>Outgoing light</td>
+          </tr>
+
+          <tr>
+            <td>Normal Ray</td>
+            <td><span class="box green"></span></td>
+            <td>Perpendicular line</td>
+          </tr>
+
+          <tr>
+            <td>Point of Incidence</td>
+            <td><span class="box yellow"></span></td>
+            <td>Impact of incidence</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- SIMULATION -->
       <div class="simulation">
-        <!-- Light Source -->
-
         <div id="light">💡</div>
 
-        <!-- Incident Ray -->
-
         <div id="incident"></div>
-
-        <!-- Normal Line -->
-
+        <div id="reflected"></div>
         <div id="normal"></div>
 
-        <!-- Reflected Ray -->
+        <div id="incidencePoint"></div>
 
-        <div id="reflected"></div>
-
-        <!-- Mirror -->
-
-        <div id="mirror">Plane Mirror</div>
-
-        <!-- Angle Labels -->
-
-        <div id="angle1">45°</div>
-
-        <div id="angle2">45°</div>
-
-        <!-- Object -->
+        <div id="mirror" class="plane"></div>
 
         <div id="object"></div>
 
-        <!-- Shadow -->
-
         <div id="shadow"></div>
 
-        <!-- Shadow Information -->
-
-        <div id="shadowInfo">Shadow Length: 0 px</div>
+        <!-- ✅ UPDATED SHADOW DISPLAY -->
+        <div id="shadowInfo">
+          Shadow Length: <span id="shadowValue">0</span> px
+        </div>
       </div>
     </div>
 
-    <!-- PHYSICS CONCEPT CARD -->
-
-    <div class="info-card">
-      <h2>📘 Physics Concept</h2>
-
-      <p>
-        <strong>Law of Reflection:</strong>
-      </p>
-
-      <p>Angle of Incidence = Angle of Reflection</p>
-
-      <p>
-        Light travels in straight lines. When light strikes a mirror, it
-        reflects according to the Law of Reflection. When an opaque object
-        blocks the light, a shadow is formed behind the object.
-      </p>
-    </div>
-
-    <!-- AI EXPLANATION OUTPUT -->
-
+    <!-- AI OUTPUT -->
     <div id="explanation">
-      <h2>🤖 AI Physics Tutor</h2>
-
-      <p>
-        Move the sliders and click
-        <strong>AI Explain</strong>
-        to generate a detailed analysis of reflection and shadow formation.
-      </p>
+      <h2>🤖 AI OUTPUT</h2>
+      <p id="aiText"></p>
     </div>
-
-    <!-- FOOTER -->
-
-    <footer>
-      <p>AI-Powered Interactive Light Reflection & Shadow Simulator</p>
-    </footer>
 
     <script src="script.js"></script>
   </body>

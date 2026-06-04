@@ -1,414 +1,207 @@
-/* ===================================
-   GLOBAL STYLES
-=================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
 
 body {
-  font-family: Arial, sans-serif;
-  background: #dff8ff;
-  color: #222;
-  transition: 0.5s;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f5f5f5;
+  color: #111;
+  transition: 0.3s;
 }
 
-/* ===================================
-   HEADER
-=================================== */
+body.dark {
+  background: #0d0d0d;
+  color: #fff;
+}
 
 header {
   text-align: center;
-  padding: 20px;
+  padding: 10px;
+  font-weight: 600;
 }
 
-header h1 {
-  color: #003366;
-  margin-bottom: 10px;
-}
-
-header p {
-  font-size: 16px;
-}
-
-/* ===================================
-   MAIN LAYOUT
-=================================== */
-
+/* MAIN LAYOUT */
 .main-container {
   display: flex;
   justify-content: center;
-  gap: 25px;
-  padding: 20px;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 10px;
 }
 
-/* ===================================
-   CONTROL PANEL
-=================================== */
-
+/* CONTROL PANEL */
 .controls {
-  width: 320px;
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  width: 280px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
 }
 
-.controls h2 {
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.controls label {
-  display: block;
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-.controls input,
-.controls select {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.controls button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 8px;
-  background: #0077cc;
-  color: white;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.controls button:hover {
-  background: #005fa3;
-}
-
-/* ===================================
-   SIMULATION AREA
-=================================== */
-
+/* SIMULATION */
 .simulation {
-  width: 750px;
-  height: 600px;
-  background: white;
-  border: 4px solid #333;
-  border-radius: 15px;
   position: relative;
-  overflow: hidden;
+  width: 700px;
+  height: 500px;
+  border: 2px solid #777;
+  border-radius: 10px;
 }
 
-/* ===================================
-   LIGHT SOURCE
-=================================== */
-
+/* LIGHT */
 #light {
   position: absolute;
-  top: 40px;
-  left: 250px;
-  font-size: 55px;
-  transition: 0.3s;
-}
-
-/* ===================================
-   INCIDENT RAY
-=================================== */
-
-#incident {
-  position: absolute;
-  top: 140px;
+  top: 20px;
   left: 300px;
-
-  width: 220px;
-  height: 4px;
-
-  background: red;
-
-  transform-origin: left center;
-
-  transition: 0.3s;
+  font-size: 22px;
 }
 
-/* ===================================
-   REFLECTED RAY
-=================================== */
-
-#reflected {
+/* MIRROR */
+#mirror.plane {
   position: absolute;
-  top: 140px;
-  left: 300px;
-
-  width: 220px;
-  height: 4px;
-
-  background: orange;
-
-  transform-origin: left center;
-
-  transition: 0.3s;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 8px;
+  background: gray;
 }
 
-/* ===================================
-   NORMAL LINE
-=================================== */
+#mirror.concave {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 120px;
+  border: 5px solid gray;
+  border-top: none;
+  border-radius: 0 0 140px 140px;
+}
 
+#mirror.convex {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 120px;
+  border: 5px solid gray;
+  border-bottom: none;
+  border-radius: 140px 140px 0 0;
+}
+
+/* RAYS */
+#incident,
+#reflected,
 #normal {
   position: absolute;
-  top: 180px;
-  left: 375px;
-
-  width: 4px;
-  height: 130px;
-
-  background: green;
+  width: 3px;
+  height: 200px;
+  top: 100px;
+  left: 50%;
 }
 
-/* ===================================
-   MIRROR
-=================================== */
+/* smoother glow effect */
+#incident {
+  background: red;
+  box-shadow: 0 0 6px red;
+}
 
-#mirror {
+#reflected {
+  background: dodgerblue;
+  box-shadow: 0 0 6px dodgerblue;
+}
+
+#normal {
+  background: limegreen;
+  box-shadow: 0 0 6px limegreen;
+}
+
+/* POINT */
+#incidencePoint {
   position: absolute;
-
-  top: 300px;
-  left: 250px;
-
-  width: 250px;
-
-  text-align: center;
-
-  padding: 12px;
-
-  background: silver;
-
-  font-weight: bold;
-
-  transition: 0.3s;
+  width: 12px;
+  height: 12px;
+  background: yellow;
+  border-radius: 50%;
+  top: 250px;
+  left: 50%;
+  box-shadow: 0 0 8px yellow;
 }
 
-/* ===================================
-   ANGLE LABELS
-=================================== */
-
-#angle1 {
-  position: absolute;
-
-  top: 230px;
-  left: 310px;
-
-  color: red;
-  font-weight: bold;
-}
-
-#angle2 {
-  position: absolute;
-
-  top: 230px;
-  left: 430px;
-
-  color: orange;
-  font-weight: bold;
-}
-
-/* ===================================
-   OBJECT
-=================================== */
-
+/* OBJECT */
 #object {
   position: absolute;
-
-  width: 70px;
-  height: 120px;
-
-  background: #444;
-
-  bottom: 130px;
+  bottom: 90px;
   left: 300px;
-
-  border-radius: 5px;
-
-  transition: 0.3s;
+  width: 25px;
+  height: 50px;
+  background: black;
+  border-radius: 3px;
 }
 
-/* ===================================
-   SHADOW
-=================================== */
+/* ✅ FIX: OBJECT VISIBILITY IN DARK MODE */
+body.dark #object {
+  background: #eaeaea;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
 
+/* SHADOW */
 #shadow {
   position: absolute;
-
-  bottom: 80px;
+  bottom: 90px;
   left: 300px;
-
-  width: 150px;
-  height: 40px;
-
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1));
-
-  border-radius: 50%;
-
-  filter: blur(5px);
-
-  opacity: 0.5;
-
-  transition: 0.3s;
+  width: 25px;
+  height: 100px;
+  background: rgba(0, 0, 0, 0.35);
+  filter: blur(1px);
 }
 
-/* ===================================
-   SHADOW INFO
-=================================== */
-
-#shadowInfo {
-  position: absolute;
-
-  bottom: 20px;
-  left: 20px;
-
-  background: white;
-
-  padding: 10px;
-
-  border-radius: 8px;
-
-  font-weight: bold;
-
-  box-shadow: 0px 0px 5px gray;
+/* RAY TABLE */
+.legend-table {
+  width: 260px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  font-size: 12px;
+  backdrop-filter: blur(4px);
 }
 
-/* ===================================
-   PHYSICS INFO CARD
-=================================== */
-
-.info-card {
-  width: 90%;
-
-  margin: 20px auto;
-
-  background: #fff3cd;
-
-  padding: 20px;
-
-  border-radius: 10px;
+/* table styling improvement */
+.legend-table table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.info-card h2 {
-  margin-bottom: 10px;
-}
-
-/* ===================================
-   AI OUTPUT
-=================================== */
-
-#explanation {
-  width: 90%;
-
-  margin: 20px auto;
-
-  background: white;
-
-  padding: 20px;
-
-  border-radius: 10px;
-
-  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-#explanation h2 {
-  color: #003366;
-  margin-bottom: 10px;
-}
-
-#explanation h3 {
-  margin-top: 15px;
-  color: #005fa3;
-}
-
-#explanation ul {
-  margin-left: 20px;
-  margin-top: 10px;
-}
-
-#explanation li {
-  margin-bottom: 8px;
-}
-
-/* ===================================
-   FOOTER
-=================================== */
-
-footer {
+.legend-table th,
+.legend-table td {
+  border: 1px solid #aaa;
+  padding: 6px;
   text-align: center;
-  padding: 20px;
-  margin-top: 20px;
 }
 
-/* ===================================
-   DARK MODE
-=================================== */
-
-.dark {
-  background: #1f1f1f;
-  color: white;
+/* better UI boxes */
+.box {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: 3px;
 }
 
-.dark header h1 {
-  color: #7ec8ff;
+.red {
+  background: red;
+  box-shadow: 0 0 4px red;
 }
 
-.dark .controls {
-  background: #333;
-  color: white;
+.blue {
+  background: dodgerblue;
+  box-shadow: 0 0 4px dodgerblue;
 }
 
-.dark .simulation {
-  background: #2d2d2d;
+.green {
+  background: limegreen;
+  box-shadow: 0 0 4px limegreen;
 }
 
-.dark .info-card {
-  background: #555;
-  color: white;
-}
-
-.dark #explanation {
-  background: #444;
-  color: white;
-}
-
-.dark #shadowInfo {
-  background: #444;
-  color: white;
-}
-
-.dark button {
-  background: #3399ff;
-}
-
-.dark button:hover {
-  background: #5ab0ff;
-}
-
-/* ===================================
-   RESPONSIVE DESIGN
-=================================== */
-
-@media (max-width: 1000px) {
-  .main-container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .controls {
-    width: 90%;
-  }
-
-  .simulation {
-    width: 95%;
-    height: 600px;
-  }
+.yellow {
+  background: yellow;
+  box-shadow: 0 0 4px yellow;
 }

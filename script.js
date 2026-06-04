@@ -1,286 +1,226 @@
-/* ===================================
-   GET HTML ELEMENTS
-=================================== */
+const mirror = document.getElementById("mirror");
 
 const angleSlider = document.getElementById("angleSlider");
 const lightSlider = document.getElementById("lightSlider");
 const objectSlider = document.getElementById("objectSlider");
-const mirrorType = document.getElementById("mirrorType");
 
-const angleValue = document.getElementById("angleValue");
-const lightValue = document.getElementById("lightValue");
-const objectValue = document.getElementById("objectValue");
+const angleInput = document.getElementById("angleInput");
+const lightInput = document.getElementById("lightInput");
+const objectInput = document.getElementById("objectInput");
 
-const light = document.getElementById("light");
 const incident = document.getElementById("incident");
 const reflected = document.getElementById("reflected");
-const mirror = document.getElementById("mirror");
+const normal = document.getElementById("normal");
 
-const objectBox = document.getElementById("object");
+const object = document.getElementById("object");
 const shadow = document.getElementById("shadow");
 
-const angle1 = document.getElementById("angle1");
-const angle2 = document.getElementById("angle2");
+const aiText = document.getElementById("aiText");
+const mirrorType = document.getElementById("mirrorType");
 
-const shadowInfo = document.getElementById("shadowInfo");
+// shadow value display
+const shadowValue = document.getElementById("shadowValue");
 
-/* ===================================
-   EVENT LISTENERS
-=================================== */
+/* TYPEWRITER EFFECT */
+function typeWriter(element, text, speed = 25) {
+  element.innerHTML = "";
+  let i = 0;
 
-angleSlider.addEventListener("input", updateSimulation);
-lightSlider.addEventListener("input", updateSimulation);
-objectSlider.addEventListener("input", updateSimulation);
-mirrorType.addEventListener("change", updateSimulation);
-
-/* ===================================
-   MAIN SIMULATION
-=================================== */
-
-function updateSimulation() {
-  let angle = parseInt(angleSlider.value);
-
-  let lightPos = parseInt(lightSlider.value);
-
-  let objectPos = parseInt(objectSlider.value);
-
-  /* Display Values */
-
-  angleValue.innerText = angle;
-
-  lightValue.innerText = lightPos;
-
-  objectValue.innerText = objectPos;
-
-  angle1.innerText = angle + "°";
-
-  angle2.innerText = angle + "°";
-
-  /* Move Light */
-
-  light.style.left = lightPos + "px";
-
-  /* Reflection */
-
-  incident.style.transform = `rotate(${angle}deg)`;
-
-  reflected.style.transform = `rotate(${-angle}deg)`;
-
-  /* Mirror Selection */
-
-  mirror.innerText = mirrorType.value;
-
-  if (mirrorType.value === "Plane Mirror") {
-    mirror.style.borderRadius = "0px";
-    mirror.style.width = "250px";
-  } else if (mirrorType.value === "Concave Mirror") {
-    mirror.style.borderRadius = "80px";
-    mirror.style.width = "220px";
-  } else {
-    mirror.style.borderRadius = "120px";
-    mirror.style.width = "280px";
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
   }
+  typing();
+}
 
-  /* Move Object */
+/* SYNC */
+angleSlider.oninput = () => {
+  angleInput.value = angleSlider.value;
+  updateRays();
+};
 
-  objectBox.style.left = objectPos + "px";
+angleInput.oninput = () => {
+  angleSlider.value = angleInput.value;
+  updateRays();
+};
 
-  /* ===============================
-       SHADOW CALCULATIONS
-    =============================== */
+lightSlider.oninput = objectSlider.oninput = () => {
+  lightInput.value = lightSlider.value;
+  objectInput.value = objectSlider.value;
+  updateAll();
+};
+
+lightInput.oninput = () => {
+  lightSlider.value = lightInput.value;
+  updateAll();
+};
+
+objectInput.oninput = () => {
+  objectSlider.value = objectInput.value;
+  updateAll();
+};
+
+/* UPDATE */
+function updateAll() {
+  object.style.left = objectSlider.value + "px";
+  document.getElementById("light").style.left = lightSlider.value + "px";
+  shadow.style.left = objectSlider.value + "px";
+
+  updateRays();
+  updateShadow();
+}
+
+/* RAYS */
+function updateRays() {
+  let a = Number(angleSlider.value);
+  incident.style.transform = `rotate(${-a}deg)`;
+  reflected.style.transform = `rotate(${a}deg)`;
+}
+
+/* SHADOW (UPDATED - MORE REALISTIC) */
+/* SHADOW (TEST CASE BASED) */
+function updateShadow() {
+  let lightPos = Number(lightSlider.value);
+  let objectPos = Number(objectSlider.value);
 
   let distance = Math.abs(lightPos - objectPos);
 
-  let shadowLength = 100 + distance * 0.6;
+  let shadowLength;
 
-  shadow.style.width = shadowLength + "px";
-
-  /* Shadow Direction */
-
-  if (lightPos < objectPos) {
-    shadow.style.left = objectPos + 20 + "px";
+  if (distance >= 300) {
+    shadowLength = 220; // Long shadow
+  } else if (distance >= 200) {
+    shadowLength = 170; // Medium-long shadow
+  } else if (distance >= 100) {
+    shadowLength = 120; // Medium shadow
   } else {
-    shadow.style.left = objectPos - shadowLength + 60 + "px";
+    shadowLength = 70; // Small shadow
   }
 
-  /* Shadow Darkness */
+  let direction = lightPos > objectPos ? -1 : 1;
 
-  let opacity = 0.8 - distance / 1000;
+  shadow.style.height = shadowLength + "px";
 
-  if (opacity < 0.2) {
-    opacity = 0.2;
+  shadow.style.transform = `translateX(${direction * shadowLength * 0.2}px)`;
+
+  if (shadowValue) {
+    shadowValue.innerText = shadowLength;
   }
 
-  shadow.style.opacity = opacity;
-
-  /* Shadow Length Display */
-
-  shadowInfo.innerHTML = "Shadow Length: " + shadowLength.toFixed(0) + " px";
+  return shadowLength;
 }
+/* MIRROR */
+mirrorType.onchange = () => {
+  mirror.className = mirrorType.value;
+};
 
-/* ===================================
-   AI EXPLANATION
-=================================== */
-
+/* AI FUNCTIONS */
 function explainPhysics() {
-  let angle = parseInt(angleSlider.value);
-
-  let lightPos = parseInt(lightSlider.value);
-
-  let objectPos = parseInt(objectSlider.value);
+  let angle = Number(angleSlider.value);
+  let lightPos = Number(lightSlider.value);
+  let objectPos = Number(objectSlider.value);
 
   let mirrorSelected = mirrorType.value;
 
-  let distance = Math.abs(lightPos - objectPos);
+  let shadowLength = updateShadow();
 
-  let shadowLength = 100 + distance * 0.6;
+  let text = "";
 
-  let mirrorExplanation = "";
-
-  if (mirrorSelected === "Plane Mirror") {
-    mirrorExplanation =
-      "Plane mirrors reflect light uniformly. The angle of incidence is equal to the angle of reflection.";
-  } else if (mirrorSelected === "Concave Mirror") {
-    mirrorExplanation =
-      "Concave mirrors curve inward and tend to focus reflected rays toward a focal point.";
+  if (mirrorSelected === "plane") {
+    text =
+      `Plane Mirror Analysis:\n\n` +
+      `The angle of incidence is ${angle}°. ` +
+      `According to the Law of Reflection, the angle of reflection is also ${angle}°. ` +
+      `The incident ray strikes the mirror at the point of incidence and reflects symmetrically about the normal line. `;
+  } else if (mirrorSelected === "concave") {
+    text =
+      `Concave Mirror Analysis:\n\n` +
+      `The angle of incidence is ${angle}°. ` +
+      `A concave mirror converges reflected light rays toward a focal point. ` +
+      `This type of mirror can form enlarged images when objects are placed near the mirror. `;
   } else {
-    mirrorExplanation =
-      "Convex mirrors curve outward and spread reflected rays apart, creating a wider field of view.";
+    text =
+      `Convex Mirror Analysis:\n\n` +
+      `The angle of incidence is ${angle}°. ` +
+      `A convex mirror diverges reflected light rays outward. ` +
+      `It provides a wider field of view and forms virtual images. `;
   }
 
-  let shadowExplanation = "";
+  text +=
+    `\n\nLight Position: ${lightPos}px` +
+    `\nObject Position: ${objectPos}px` +
+    `\nEstimated Shadow Length: ${shadowLength}px`;
 
-  if (distance < 100) {
-    shadowExplanation =
-      "The light source is close to the object, producing a short and dark shadow.";
-  } else if (distance < 250) {
-    shadowExplanation =
-      "The object forms a medium-sized shadow because of the moderate distance from the light source.";
-  } else {
-    shadowExplanation =
-      "The light source is far from the object, creating a longer shadow.";
-  }
-
-  document.getElementById("explanation").innerHTML = `
-        <h2>🤖 AI Physics Tutor Report</h2>
-
-        <h3>Current Simulation Values</h3>
-
-        <ul>
-            <li><b>Angle of Incidence:</b> ${angle}°</li>
-            <li><b>Angle of Reflection:</b> ${angle}°</li>
-            <li><b>Light Position:</b> ${lightPos}</li>
-            <li><b>Object Position:</b> ${objectPos}</li>
-            <li><b>Distance:</b> ${distance}px</li>
-            <li><b>Shadow Length:</b> ${shadowLength.toFixed(0)} px</li>
-            <li><b>Mirror Type:</b> ${mirrorSelected}</li>
-        </ul>
-
-        <h3>Reflection Analysis</h3>
-
-        <p>${mirrorExplanation}</p>
-
-        <p>
-        According to the Law of Reflection,
-        the angle of incidence equals the angle of reflection.
-        </p>
-
-        <p>
-        Therefore:
-        <b>${angle}° = ${angle}°</b>
-        </p>
-
-        <h3>Shadow Analysis</h3>
-
-        <p>${shadowExplanation}</p>
-
-        <p>
-        Light Position = ${lightPos}
-        <br>
-        Object Position = ${objectPos}
-        <br>
-        Distance = ${distance}px
-        </p>
-
-        <h3>Learning Summary</h3>
-
-        <p>
-        The selected mirror is
-        <b>${mirrorSelected}</b>.
-        Light strikes the mirror at
-        <b>${angle}°</b>.
-        The object blocks part of the light and creates
-        a shadow of approximately
-        <b>${shadowLength.toFixed(0)} px</b>.
-        </p>
-        `;
+  typeWriter(aiText, text);
 }
-
-/* ===================================
-   AI PREDICTION
-=================================== */
 
 function predictOutcome() {
-  let angle = parseInt(angleSlider.value);
+  let angle = Number(angleSlider.value);
 
   let mirrorSelected = mirrorType.value;
+
+  let shadowLength = updateShadow();
 
   let prediction = "";
 
-  if (mirrorSelected === "Concave Mirror" && angle > 60) {
-    prediction =
-      "Prediction: Reflected rays may strongly converge toward the focal region.";
-  } else if (mirrorSelected === "Convex Mirror") {
-    prediction =
-      "Prediction: Reflected rays will spread outward and cover a wider area.";
+  if (shadowLength >= 220) {
+    prediction +=
+      "A long shadow is expected because the object is far from the light source. ";
+  } else if (shadowLength >= 170) {
+    prediction +=
+      "A medium-long shadow is expected due to the moderate separation between the light source and object. ";
+  } else if (shadowLength >= 120) {
+    prediction += "A medium-sized shadow is expected. ";
   } else {
-    prediction =
-      "Prediction: Reflection will remain symmetric around the normal line.";
+    prediction +=
+      "A short shadow is expected because the object is close to the light source. ";
   }
 
-  document.getElementById("explanation").innerHTML += `
-        <hr>
+  if (angle > 60) {
+    prediction += `Since the angle is ${angle}°, the reflected ray will be highly inclined away from the normal line. `;
+  } else if (angle < 20) {
+    prediction += `Since the angle is ${angle}°, the reflected ray will remain close to the normal line. `;
+  } else {
+    prediction += `At ${angle}°, a standard reflection pattern will be observed. `;
+  }
 
-        <h3>🔮 AI Prediction</h3>
+  if (mirrorSelected === "concave") {
+    prediction +=
+      "The concave mirror will concentrate reflected rays toward its focal region.";
+  } else if (mirrorSelected === "convex") {
+    prediction +=
+      "The convex mirror will spread reflected rays outward and increase the viewing area.";
+  } else {
+    prediction +=
+      "The plane mirror will maintain equal angles of incidence and reflection.";
+  }
 
-        <p>${prediction}</p>
-        `;
+  typeWriter(aiText, "Prediction: " + prediction);
 }
 
-/* ===================================
-   RESET
-=================================== */
-
+/* RESET */
 function resetSimulation() {
   angleSlider.value = 45;
   lightSlider.value = 250;
   objectSlider.value = 300;
 
-  mirrorType.value = "Plane Mirror";
+  angleInput.value = 45;
+  lightInput.value = 250;
+  objectInput.value = 300;
 
-  updateSimulation();
+  mirror.className = "plane";
 
-  document.getElementById("explanation").innerHTML = `
-        <h2>🤖 AI Physics Tutor</h2>
-
-        <p>
-        Simulation reset successfully.
-        Adjust controls and click
-        AI Explain.
-        </p>
-        `;
+  updateAll();
 }
 
-/* ===================================
-   DAY / NIGHT MODE
-=================================== */
-
+/* THEME */
 function changeTheme() {
   document.body.classList.toggle("dark");
 }
 
-/* ===================================
-   INITIAL LOAD
-=================================== */
-
-updateSimulation();
+/* INIT */
+mirror.className = "plane";
+updateAll();
